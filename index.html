@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Classified: a daily science guessing game</title>
-<meta name="claude:search" content="A daily science guessing game with a year of puzzles. Each day brings ten Wikipedia science articles, from scientists and planets to chemicals, equations, diseases and species, shown only by their Wikipedia categories, and you guess what each one is. Bubble-chamber look with animated particle tracks, a hexagonal detector that lights up as you score, an archive of past days, stats, streaks and shareable results to compare with friends. Similar to Catfishing, the Wikipedia category guessing game.">
-<meta name="description" content="Ten science articles a day, shown only by their Wikipedia categories. Guess what each one is.">
+<title>Three Body Problem: a daily science guessing game</title>
+<meta name="claude:search" content="Three Body Problem, a daily science guessing game with a year of puzzles, styled as a deep-space observatory. Each day brings ten Wikipedia science articles, from scientists and planets to chemicals, equations and species, shown only by their Wikipedia categories, and you guess what each one is. Real Webb and Hubble images as the background, changing every night, with the page colours taken from each image, a twinkling starfield with shooting stars, a logo of three bodies tracing the figure-eight orbit, a little solar system whose planets light up with each right answer, orbiting at speeds set by Kepler’s laws, and a final score rated as a star type. Each night also shows NASA’s Astronomy Picture of the Day and scientists born on that date. Includes an archive, stats, streaks and shareable results. Similar to Catfishing, the Wikipedia category guessing game.">
+<meta name="description" content="Ten science articles a day, shown only by their Wikipedia categories. Guess them all and light up every planet.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<canvas id="chamber" aria-hidden="true"></canvas>
+<div class="photo" aria-hidden="true"><img id="bgphoto" alt="" decoding="async"><div class="veil"></div></div>
+<canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
   <header class="top">
     <div class="brand">
-      <svg class="badge" viewBox="0 0 64 74" aria-hidden="true"><polygon points="32,2 62,19.5 62,54.5 32,72 2,54.5 2,19.5" class="badge-hex"/><text x="32" y="47" text-anchor="middle" class="badge-sym">Cl</text><text x="32" y="22" text-anchor="middle" class="badge-z">17</text></svg>
+      <svg class="logo" id="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="orbit" d="M32,32 C40,20 58,20 58,32 C58,44 40,44 32,32 C24,20 6,20 6,32 C6,44 24,44 32,32 Z"/>
+        <circle class="b1" r="5"><animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M32,32 C40,20 58,20 58,32 C58,44 40,44 32,32 C24,20 6,20 6,32 C6,44 24,44 32,32 Z"/></circle>
+        <circle class="b2" r="5"><animateMotion dur="6s" repeatCount="indefinite" begin="-2s" path="M32,32 C40,20 58,20 58,32 C58,44 40,44 32,32 C24,20 6,20 6,32 C6,44 24,44 32,32 Z"/></circle>
+        <circle class="b3" r="5"><animateMotion dur="6s" repeatCount="indefinite" begin="-4s" path="M32,32 C40,20 58,20 58,32 C58,44 40,44 32,32 C24,20 6,20 6,32 C6,44 24,44 32,32 Z"/></circle>
+      </svg>
       <div>
-        <h1>Classified</h1>
+        <h1>Three Body Problem</h1>
         <p class="sub" id="sub"></p>
       </div>
     </div>
@@ -32,23 +38,32 @@
     </nav>
   </header>
 
-  <section class="panel detector" aria-label="Your progress">
-    <div class="honey" id="honey"></div>
+  <section class="panel skymap" aria-label="Your progress">
+    <div id="map"></div>
     <div class="readout"><span id="progress"></span><span id="score"></span></div>
   </section>
 
-  <section class="panel" id="stage" aria-live="polite"></section>
+  <section class="panel rim" id="stage" aria-live="polite"></section>
+
+  <section class="panel tonight" aria-labelledby="tonightTitle">
+    <div class="qhead"><h2 id="tonightTitle">On this night</h2><span class="muted" id="tonightDate"></span></div>
+    <div class="viewcredit" id="viewCredit"></div>
+    <article class="apod" id="apod" hidden></article>
+    <div id="born" hidden></div>
+    <div id="events" hidden></div>
+  </section>
 
   <footer>
-    <p>Categories come from <a href="https://en.wikipedia.org/">Wikipedia</a> (CC BY-SA). Words that would give an answer away are hidden as ▢▢▢. Scores are saved in this browser only. Inspired by <a href="https://catfishing.net/">Catfishing</a>.</p>
+    <p>Categories come from <a href="https://en.wikipedia.org/">Wikipedia</a> (CC BY-SA). Words that would give an answer away are hidden as ▢▢▢. Background images from <a href="https://esawebb.org/">ESA/Webb</a> and <a href="https://esahubble.org/">ESA/Hubble</a> (CC BY 4.0), credited each night under “Tonight’s view”. Picture of the day from <a href="https://apod.nasa.gov/">NASA APOD</a>. Scores are saved in this browser only. Inspired by <a href="https://catfishing.net/">Catfishing</a>.</p>
   </footer>
 </main>
 
 <dialog id="help" aria-labelledby="helpTitle">
   <div class="dhead"><h2 id="helpTitle">How to play</h2><button class="ghost" type="button" data-close>Close</button></div>
-  <p>Every day there are ten science articles from Wikipedia: scientists, planets, molecules, equations, diseases, creatures and more. You only see the categories each one is filed under.</p>
-  <p>Type what you think the article is, or skip it. You get one guess each. Small typos are fine, and so are surnames for scientists (“Feynman”) and common short names (“JWST”).</p>
-  <p>Everyone gets the same ten articles, so share your result and compare with friends. A new set arrives at midnight UK time, and you can catch up on missed days in the archive.</p>
+  <p>Every night ten new science articles appear: scientists, planets, molecules, equations, diseases, creatures and more. You only see the Wikipedia categories each one is filed under.</p>
+  <p>Type what you think each article is, or skip it. You get one guess each. Small typos are fine, and so are surnames for scientists (“Feynman”) and common short names (“JWST”).</p>
+  <p>Each question is a planet in tonight’s solar system. A right answer lights it up in tonight’s colours, a miss leaves it cold and grey, and the star at the centre burns brighter with every right answer. Your final score is rated as a star type, from black hole to O-type supergiant.</p>
+  <p>Everyone gets the same ten articles, so share your result and compare with friends. A new sky appears at midnight UK time, and missed nights are in the archive. Below the game you’ll find tonight’s Webb or Hubble view, NASA’s Astronomy Picture of the Day and scientists born on that date.</p>
 </dialog>
 
 <dialog id="stats" aria-labelledby="statsTitle">
@@ -58,12 +73,14 @@
 
 <dialog id="archive" aria-labelledby="archiveTitle">
   <div class="dhead"><h2 id="archiveTitle">Archive</h2><button class="ghost" type="button" data-close>Close</button></div>
-  <p class="muted">Play any day you missed. Every puzzle so far is here.</p>
+  <p class="muted">Every night’s sky so far. Play any you missed.</p>
   <div class="arch" id="archBody"></div>
 </dialog>
 
 <script src="js/data.js"></script>
-<script src="js/chamber.js"></script>
+<script src="js/cosmos.js"></script>
+<script src="js/views.js"></script>
+<script src="js/today.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
