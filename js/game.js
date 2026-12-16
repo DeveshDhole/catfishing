@@ -4,7 +4,7 @@
   var DATA = window.CLASSIFIED_DATA || [];
   var PER = 10, SETS = Math.floor(DATA.length / PER);
   var EPOCH = Date.UTC(2026, 11, 15);              // puzzle No. 1
-  var KEY = 'tbp-history-v4';
+  var KEY = 'tbp-history-v5';
   var THEME_KEY = 'classified-theme';
 
   // Final score rated as a star type, from black hole (0) to O-type supergiant (10).

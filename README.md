@@ -6,7 +6,7 @@ A daily science guessing game. Each day has ten Wikipedia science articles, show
 
 - `index.html`: the page
 - `css/style.css`: the design
-- `js/data.js`: 2,000 articles (200 days of puzzles), chosen to be guessable: well-known topics (by Wikipedia page views), answers of three words or fewer, and categories that pin the answer down. Each day starts with the easiest.
+- `js/data.js`: 500 articles (50 days of puzzles): only well-known science topics with at least 8 clue categories (12 on average). Each day starts with the easiest.
 - `js/cosmos.js`: the starfield, shooting stars and star bursts
 - `js/views.js`: the background images, their credits, and the colour palette taken from each image
 - `img/`: Webb and Hubble background images (one per night, rotating)
@@ -26,4 +26,4 @@ Background images are from ESA/Webb (esawebb.org) and ESA/Hubble (esahubble.org)
 
 Upload all of these files to a repository, keeping the `css` and `js` folders, then turn on Pages under Settings > Pages (deploy from the `main` branch, root folder).
 
-Scores are saved in each player's browser. Puzzle No. 1 is 15 December 2026, and sets repeat after 200 days.
+Scores are saved in each player's browser. Puzzle No. 1 is 15 December 2026, and sets repeat after 50 days.
